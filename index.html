@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d0e">
+<title>@papa.noel.oficial · PoloGram</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap');
+
+:root {
+  --bg: #0f0a0c;
+  --panel: #100d0e;
+  --panel-2: #1d1519;
+  --panel-3: #281d22;
+  --line: rgba(255, 224, 178, 0.14);
+  --text: #fff7eb;
+  --muted: #cbb7be;
+  --crimson: #c82838;
+  --pine: #246144;
+  --gold: #f0c96b;
+  --ig-blue: #3797f0;
+  --story-grad: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5);
+  --radius-lg: 22px;
+  --radius-md: 14px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(200, 40, 56, 0.22), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(36, 97, 68, 0.26), transparent 45%),
+    linear-gradient(180deg, #12090d 0%, #0b1410 100%);
+  padding: 28px 14px 60px;
+}
+
+/* Nieve sutil de fondo */
+.snow {
+  position: fixed;
+  top: -20px;
+  pointer-events: none;
+  color: rgba(255, 250, 240, 0.72);
+  animation: snowFall linear infinite;
+  z-index: 0;
+  user-select: none;
+}
+@keyframes snowFall {
+  to { transform: translate3d(24px, 108vh, 0) rotate(220deg); }
+}
+
+/* Contenedor principal */
+.app {
+  position: relative;
+  z-index: 1;
+  width: min(920px, 100%);
+  margin: 0 auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
+}
+
+/* Barra superior */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(15, 12, 13, 0.94);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+.brand .badge {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(36, 97, 68, 0.35);
+  border: 1px solid rgba(240, 201, 107, 0.35);
+  color: var(--gold);
+  font-weight: 600;
+}
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.icon-btn {
+  position: relative;
+  background: #24171c;
+  color: var(--text);
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.15s, background 0.15s;
+}
+.icon-btn:hover { background: #312027; transform: translateY(-1px); }
+.notif-dot {
+  position: absolute;
+  right: 3px;
+  top: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff4058;
+  box-shadow: 0 0 0 2px #24171c;
+}
+.live-pill {
+  font-size: 0.75rem;
+  color: #ffe8b8;
+  background: rgba(240, 201, 107, 0.16);
+  border: 1px solid rgba(240, 201, 107, 0.42);
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  transition: transform 0.15s, background 0.15s;
+}
+.live-pill:hover { background: rgba(240, 201, 107, 0.28); transform: translateY(-1px); }
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: blink 1.8s ease-in-out infinite;
+}
+@keyframes blink { 50% { opacity: 0.35; } }
+
+/* Panel de notificaciones */
+.notice-panel {
+  display: none;
+  position: absolute;
+  right: 16px;
+  top: 62px;
+  width: min(340px, calc(100vw - 28px));
+  z-index: 30;
+  background: #1e1519;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 14px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.85);
+}
+.notice-panel.open { display: block; animation: fadeIn 0.2s ease; }
+.notice-item {
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.notice-item:last-of-type { border: 0; }
+
+/* Perfil */
+.profile {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 26px;
+  padding: 30px 26px;
+  border-bottom: 1px solid var(--line);
+  align-items: center;
+  background: linear-gradient(120deg, rgba(70, 25, 30, 0.26), transparent 55%);
+}
+.avatar-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  padding: 4px;
+  background: var(--story-grad);
+  cursor: pointer;
+  transition: transform 0.2s;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.avatar-ring:hover { transform: scale(1.04); }
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #241a1b url('https://i.fbcd.co/products/resized/resized-750-500/c-1000-designbundle-santa-claus-sits-in-a-bathing-suit-on-a-sun-lounger-ne04-18-08-0bccb9e9e0f222d7f99beefb07785738832db7b0343799ca011d3a8fa3520f33.jpg') center 28%/cover;
+  border: 3px solid var(--panel);
+}
+.handle-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.handle { font-size: 1.32rem; font-weight: 700; }
+.verified {
+  font-size: 0.72rem;
+  background: var(--ig-blue);
+  color: #fff;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+button {
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 600;
+  font-size: 0.83rem;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  padding: 8px 14px;
+  cursor: pointer;
+  color: var(--text);
+  background: var(--panel-2);
+  transition: transform 0.15s, filter 0.15s, background 0.15s;
+}
+button:hover { transform: translateY(-1px); filter: brightness(1.08); }
+button:active { transform: translateY(0); }
+button.primary {
+  background: linear-gradient(135deg, #d63042, var(--crimson));
+  border-color: rgba(240, 201, 107, 0.5);
+}
+button.following {
+  background: rgba(36, 97, 68, 0.45);
+  border-color: rgba(110, 220, 165, 0.45);
+}
+.stats {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+}
+.stats strong { color: var(--gold); }
+.bio { color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.bio strong { color: var(--text); }
+.activity-chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #2a2024;
+  color: #f3d58b;
+  font-size: 0.72rem;
+  margin: 8px 5px 0 0;
+  border: 1px solid rgba(240, 201, 107, 0.2);
+}
+
+.secret-bubble {
+  padding: 9px 14px;
+  text-align: center;
+  color: var(--gold);
+  font-size: 0.78rem;
+  cursor: pointer;
+  opacity: 0.82;
+  transition: opacity 0.2s, letter-spacing 0.2s;
+  background: rgba(240, 201, 107, 0.04);
+  border-bottom: 1px solid var(--line);
+}
+.secret-bubble:hover { opacity: 1; letter-spacing: 0.2px; }
+
+/* Historias */
+.stories {
+  display: flex;
+  gap: 16px;
+  padding: 16px 26px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.16);
+  scrollbar-width: thin;
+}
+.story {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  min-width: 74px;
+  transition: transform 0.15s;
+}
+.story:hover { transform: translateY(-2px); }
+.story-ring {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  padding: 3px;
+  background: var(--story-grad);
+}
+.story-ring.seen {
+  background: rgba(255, 255, 255, 0.22);
+}
+.story-ring div {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #241a1b;
+  background-position: center;
+  background-size: cover;
+  border: 2px solid var(--panel);
+}
+.story span { font-size: 0.74rem; color: var(--muted); text-align: center; }
+
+/* Pestañas */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.025);
+}
+.tab {
+  padding: 14px;
+  text-align: center;
+  font-size: 0.82rem;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s, background 0.15s;
+  position: relative;
+}
+.tab:hover { background: rgba(255, 255, 255, 0.03); color: var(--text); }
+.tab.active {
+  color: var(--text);
+  border-bottom-color: var(--ig-blue);
+  font-weight: 700;
+}
+.dm-unread::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ff3040;
+  position: absolute;
+  right: 22%;
+  top: 12px;
+  box-shadow: 0 0 0 2px var(--panel);
+}
+
+/* Grilla de publicaciones y reels */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 6px;
+}
+.tile {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(145deg, #2a1720, #162920);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 14px;
+  text-align: center;
+  border-radius: 4px;
+}
+.tile .fallback-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 2.6rem;
+  background: linear-gradient(145deg, #321822, #143225);
+  z-index: 0;
+}
+.tile img.tile-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 35%, rgba(0, 0, 0, 0.84) 100%);
+  pointer-events: none;
+  z-index: 1;
+  transition: background 0.25s;
+}
+.tile:hover::after {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0.88) 100%);
+}
+.tile .hover-stats {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.2s;
+  text-shadow: 0 2px 10px #000;
+}
+.tile:hover .hover-stats { opacity: 1; }
+.tile .cap {
+  font-size: 0.82rem;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 2px 8px #000;
+  position: relative;
+  z-index: 2;
+}
+.tile .tag {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  right: 8px;
+  font-size: 0.68rem;
+  background: rgba(0, 0, 0, 0.64);
+  padding: 3px 8px;
+  border-radius: 999px;
+  color: var(--gold);
+  backdrop-filter: blur(4px);
+}
+.tile .saved-badge {
+  position: absolute;
+  z-index: 3;
+  top: 8px;
+  left: 8px;
+  font-size: 0.72rem;
+  background: rgba(0, 0, 0, 0.64);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+/* Panel DM */
+.dm-panel {
+  padding: 20px 26px 28px;
+  background: #100d0f;
+}
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 11px;
+  padding: 0 0 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+.chat-head-left {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+.chat-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: url('https://i.fbcd.co/products/resized/resized-750-500/c-1000-designbundle-santa-claus-sits-in-a-bathing-suit-on-a-sun-lounger-ne04-18-08-0bccb9e9e0f222d7f99beefb07785738832db7b0343799ca011d3a8fa3520f33.jpg') center 28%/cover;
+  border: 2px solid var(--line);
+}
+.chat-head small { display: block; color: var(--muted); font-size: 0.75rem; margin-top: 2px; }
+.chat-log {
+  display: grid;
+  gap: 10px;
+  max-height: 360px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--line);
+}
+.msg {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+  line-height: 1.42;
+  animation: fadeIn 0.22s ease;
+}
+.msg.santa {
+  background: #202329;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  justify-self: start;
+}
+.msg.me {
+  background: #164d83;
+  border: 1px solid rgba(80, 160, 240, 0.25);
+  justify-self: end;
+}
+.quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 10px;
+}
+.quick-chip {
+  font-size: 0.78rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--gold);
+  cursor: pointer;
+}
+.quick-chip:hover { background: var(--panel-3); }
+.chat-form { display: flex; gap: 8px; }
+input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+input:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+.typing-dots { letter-spacing: 3px; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+.game-invite, .behavior-check {
+  width: min(390px, 94%);
+  justify-self: start;
+  padding: 14px;
+  background: #202329;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 15px;
+}
+.game-invite p, .behavior-check p { margin: 0 0 10px; font-size: 0.9rem; line-height: 1.45; }
+.game-invite button, .behavior-check button {
+  width: 100%;
+  text-align: left;
+  margin-top: 7px;
+  background: #292e36;
+  border-color: rgba(255, 255, 255, 0.08);
+}
+.game-invite button:hover, .behavior-check button:hover { background: #343b46; }
+.chat-game-stage {
+  width: min(520px, 100%);
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 10px 0;
+}
+
+/* Modal de publicaciones e historias */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+  backdrop-filter: blur(4px);
+}
+.modal-backdrop.open { display: flex; animation: fadeIn 0.2s ease; }
+.modal {
+  width: min(560px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid rgba(240, 201, 107, 0.4);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+}
+.story-progress {
+  display: flex;
+  gap: 4px;
+  padding: 10px 14px 0;
+}
+.story-progress .bar {
+  flex: 1;
+  height: 3px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.story-progress .bar.done { background: var(--gold); }
+.modal-hero {
+  background: linear-gradient(135deg, #5d1822, #183a2a);
+  background-size: cover;
+  background-position: center;
+  min-height: 250px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+}
+.story-nav-btn {
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 1.1rem;
+}
+.modal-body { padding: 18px 22px 22px; }
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.modal-actions-left { display: flex; gap: 8px; flex-wrap: wrap; }
+.music-player {
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--panel-2);
+}
+.music-player .music-caption { color: var(--gold); font-size: 0.82rem; font-weight: 700; margin-bottom: 8px; }
+.music-player iframe { display: block; width: 100%; height: 80px; border: 0; border-radius: 10px; }
+.comments {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: grid;
+  gap: 7px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.comments strong { color: var(--text); }
+.comment-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Toast de mensajes */
+.message-toast {
+  position: fixed;
+  z-index: 80;
+  top: 18px;
+  left: 50%;
+  transform: translate(-50%, -150%);
+  width: min(420px, calc(100% - 24px));
+  padding: 13px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 15px;
+  background: rgba(32, 35, 41, 0.96);
+  box-shadow: 0 14px 45px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+  backdrop-filter: blur(18px);
+}
+.message-toast.show { transform: translate(-50%, 0); }
+.message-toast .toast-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: url('https://i.fbcd.co/products/resized/resized-750-500/c-1000-designbundle-santa-claus-sits-in-a-bathing-suit-on-a-sun-lounger-ne04-18-08-0bccb9e9e0f222d7f99beefb07785738832db7b0343799ca011d3a8fa3520f33.jpg') center/cover;
+  flex: none;
+}
+.message-toast strong { font-size: 0.88rem; }
+.message-toast span { display: block; color: #d4d4d8; font-size: 0.8rem; margin-top: 2px; }
+
+/* Sala EN VIVO (siempre en pausa) */
+.live-room {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(5, 5, 8, 0.95);
+  padding: 18px;
+  overflow: auto;
+  align-items: center;
+  justify-content: center;
+}
+.live-room.open { display: flex; }
+.live-card {
+  width: min(520px, 100%);
+  background: #17191f;
+  border: 1px solid #343741;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 70px #000b;
+}
+.live-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 15px;
+}
+.live-label {
+  background: #474a54;
+  color: #f5cf83;
+  border: 1px solid rgba(245, 207, 131, 0.35);
+  border-radius: 6px;
+  padding: 4px 9px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.live-viewers { font-size: 0.78rem; color: #c5c5cc; }
+.live-stage {
+  height: 340px;
+  position: relative;
+  overflow: hidden;
+  background: #27212a url('https://lumenor.ai/cdn-cgi/imagedelivery/F5KOmplEz0rStV2qDKhYag/cf49d2ac-5b76-4a0d-58ee-31847b35ee00/source') center/cover no-repeat;
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  filter: saturate(0.76) brightness(0.68);
+}
+.live-stage::before {
+  content: '🧝‍♂️ GRABANDO A ESCONDIDAS';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: rgba(17, 17, 17, 0.82);
+  color: white;
+  padding: 7px 10px;
+  border-radius: 9px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  z-index: 2;
+}
+.live-stage::after {
+  content: '🎅 SANTA EN PLENA FIESTA 💃';
+  font-weight: 900;
+  text-shadow: 0 2px 8px #000;
+  font-size: 1.05rem;
+  position: relative;
+  z-index: 2;
+}
+.live-pause-screen {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(8, 7, 10, 0.45);
+  color: #fff;
+  text-align: center;
+  pointer-events: none;
+  padding: 16px;
+}
+.live-pause-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(17, 17, 17, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  font-size: 1.65rem;
+}
+.float-heart {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  font-size: 1.5rem;
+  pointer-events: none;
+  z-index: 9;
+  animation: floatUp 1.4s ease-out forwards;
+}
+@keyframes floatUp {
+  0% { opacity: 1; transform: translateY(0) scale(0.9); }
+  100% { opacity: 0; transform: translateY(-160px) scale(1.35); }
+}
+.live-comments { padding: 12px 15px; max-height: 170px; overflow: auto; }
+.live-comment { font-size: 0.85rem; margin: 7px 0; color: #f0edf0; }
+.live-comment b { color: #f5cf83; }
+.live-foot {
+  display: flex;
+  gap: 8px;
+  padding: 12px 15px;
+  border-top: 1px solid #343741;
+  flex-wrap: wrap;
+}
+.live-foot button { flex: 1; min-width: 100px; }
+
+/* Navegación móvil inferior */
+.bottom-nav {
+  display: none;
+  position: sticky;
+  bottom: 0;
+  z-index: 12;
+  justify-content: space-around;
+  padding: 12px 8px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(12, 10, 11, 0.97);
+  border-top: 1px solid var(--line);
+  font-size: 1.25rem;
+}
+.bottom-nav span { cursor: pointer; }
+
+.hidden { display: none !important; }
+
+@media (max-width: 640px) {
+  body { padding: 0 0 20px; }
+  .app { border-radius: 0; border-left: 0; border-right: 0; }
+  .topbar { padding: 12px 14px; }
+  .brand { font-size: 1.12rem; }
+  .brand .badge { display: none; }
+  .profile { grid-template-columns: 1fr; text-align: center; gap: 16px; }
+  .avatar-ring { margin: 0 auto; }
+  .handle-row, .stats { justify-content: center; }
+  .grid { grid-template-columns: repeat(2, 1fr); }
+  .bottom-nav { display: flex; }
+  .notice-panel { position: fixed; top: 58px; right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snow, .live-dot { animation: none !important; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">🌴 PoloGram <span class="badge">Santa fuera de temporada</span></div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" onclick="toggleNotifications()" aria-label="Notificaciones">♡<span class="notif-dot" id="notifDot"></span></button>
+      <div class="live-pill" onclick="openLive()"><span class="live-dot"></span> EN PAUSA 🌴</div>
+    </div>
+  </header>
+
+  <aside class="notice-panel" id="noticePanel">
+    <strong style="color:var(--gold)">Actividad reciente</strong>
+    <div class="notice-item">🎅 <b>Papá Noel</b> publicó nuevas historias desde sus vacaciones.</div>
+    <div class="notice-item">💚 <b>El Grinch</b> comentó: “No me etiqueten en esto”.</div>
+    <div class="notice-item">📸 <b>@duende_lucho</b> subió una foto de los paparazzi.</div>
+    <div class="notice-item">🦌 <b>Rodolfo</b> empezó a seguirte.</div>
+    <button type="button" style="width:100%;margin-top:10px" onclick="toggleNotifications()">Cerrar</button>
+  </aside>
+
+  <section class="profile">
+    <div class="avatar-ring" onclick="openStory(0)" title="Ver historia del Polo Norte">
+      <div class="avatar-inner"></div>
+    </div>
+    <div>
+      <div class="handle-row">
+        <span class="handle">@papa.noel.oficial</span>
+        <span class="verified">✓ Polo Norte</span>
+        <button type="button" class="primary" id="followBtn" onclick="toggleFollow()">Seguir</button>
+        <button type="button" onclick="switchTab('dm')">Enviar mensaje ✉️</button>
+      </div>
+      <div class="stats">
+        <span><strong id="postCount">7</strong> publicaciones</span>
+        <span><strong id="followerCount">9.4M</strong> seguidores</span>
+        <span><strong>24</strong> renos</span>
+      </div>
+      <div class="bio">
+        <strong>Papá Noel</strong> · Viajero, amante de la comida y rey de las vacaciones 😎<br>
+        En diciembre trabajo; el resto del año me la paso viajando. 🌴✈️<br>
+        📍 Ahora: playas tropicales · 💌 Mensaje directo para colaboraciones<br>
+        <span class="activity-chip">Disponible para fiestas</span>
+        <span class="activity-chip">Responde cuando puede 😎</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="secret-bubble" onclick="revealSecret()">✦ toca aquí si eres del círculo cercano de Santa ✦</div>
+
+  <section class="stories" id="stories"></section>
+
+  <nav class="tabs">
+    <div class="tab active" id="tab-posts" onclick="switchTab('posts')">Publicaciones</div>
+    <div class="tab" id="tab-reels" onclick="switchTab('reels')">Reels</div>
+    <div class="tab" id="tab-dm" onclick="switchTab('dm')">Mensajes</div>
+  </nav>
+
+  <section class="grid" id="grid-posts"></section>
+  <section class="grid hidden" id="grid-reels"></section>
+
+  <section class="dm-panel hidden" id="grid-dm">
+    <div class="chat-head">
+      <div class="chat-head-left">
+        <div class="chat-avatar"></div>
+        <div>
+          <strong>Papá Noel</strong>
+          <small>Respuesta automática del Polo Norte · Cuenta verificada</small>
+        </div>
+      </div>
+      <button type="button" onclick="resetGames()" title="Reiniciar juegos y confesionario">↻ Reiniciar juegos</button>
+    </div>
+    <div class="chat-log" id="chatLog">
+      <div class="msg santa" style="opacity:.88;font-size:.84rem;">🤖 <b>Buzón automático:</b> Este perfil recibe muchos mensajes. Si escribes, te responde el bot de vacaciones… o al menos eso dicen.</div>
+      <div class="behavior-check" id="behaviorCheck">
+        <p><strong>Confesionario navideño 🎄</strong><br><span style="color:var(--muted);font-size:.82rem;">Dime la verdad… los duendes tienen cámaras por todos lados 👀</span></p>
+        <button type="button" onclick="chooseBehavior('angel')">😇 Me porté increíble</button>
+        <button type="button" onclick="chooseBehavior('medio')">😅 Más o menos…</button>
+        <button type="button" onclick="chooseBehavior('diablito')">😈 Mejor ni preguntes</button>
+      </div>
+      <div class="game-invite" id="gameInvite" style="display:none;">
+        <p><strong>¡Vamos a descubrirlo!</strong><br><span style="color:var(--muted);font-size:.8rem">Elige un juego y veamos si mereces regalo… 😏🎁</span></p>
+        <button type="button" onclick="launchChatGame('quiz')">Test navideño <span style="float:right;color:var(--muted)">Jugar ›</span></button>
+        <button type="button" onclick="launchChatGame('gifts')">6 cajas secretas <span style="float:right;color:var(--muted)">Jugar ›</span></button>
+        <button type="button" onclick="launchChatGame('riddle')">Acertijo del taller <span style="float:right;color:var(--muted)">Jugar ›</span></button>
+        <button type="button" onclick="launchChatGame('mission')">Misión 30 segundos <span style="float:right;color:var(--muted)">Jugar ›</span></button>
+      </div>
+      <div id="gameStage" class="chat-game-stage" style="display:none;"></div>
+    </div>
+    <div class="quick-replies">
+      <button type="button" class="quick-chip" onclick="quickDM('¿Dónde está mi regalo de este año?')">¿Y mi regalo? 🎁</button>
+      <button type="button" class="quick-chip" onclick="quickDM('¿Por qué andas de vacaciones con el Grinch?')">¿Qué haces con el Grinch? 💚</button>
+      <button type="button" class="quick-chip" onclick="quickDM('Vi la foto de los duendes paparazzi 😂')">Paparazzis 👀</button>
+    </div>
+    <form class="chat-form" onsubmit="sendDM(event)">
+      <input id="dmInput" placeholder="Escribe tu mensaje para Papá Noel..." required autocomplete="off">
+      <button class="primary" type="submit">Enviar</button>
+    </form>
+  </section>
+
+  <nav class="bottom-nav" aria-label="Navegación inferior">
+    <span onclick="switchTab('posts')" title="Inicio">⌂</span>
+    <span onclick="switchTab('reels')" title="Reels">▶</span>
+    <span onclick="switchTab('dm')" title="Mensajes">✉</span>
+    <span onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Perfil">🎅</span>
+  </nav>
+</div>
+
+<!-- Sala EN VIVO (en pausa) -->
+<section class="live-room" id="liveRoom" role="dialog" aria-modal="true" aria-label="Transmisión en pausa de Papá Noel">
+  <div class="live-card">
+    <div class="live-head">
+      <div>
+        <strong>🎅 @papa.noel.oficial</strong>
+        <div class="live-viewers">● <span id="liveViewers">2.481</span> espectadores · Transmisión en espera</div>
+      </div>
+      <span class="live-label">⏸ PAUSADO</span>
+    </div>
+    <div class="live-stage" id="liveStage">
+      <div class="live-pause-screen">
+        <span class="live-pause-icon">⏸</span>
+        <strong>Esta transmisión está en pausa</strong>
+        <small>El duende dejó de grabar por un segundo…</small>
+      </div>
+    </div>
+    <div class="live-comments" id="liveComments"></div>
+    <div class="live-foot">
+      <button type="button" onclick="sendLiveHeart()">❤️ Reaccionar</button>
+      <button type="button" onclick="sendLiveComment()">💬 Comentar</button>
+      <button type="button" onclick="closeLive()">Salir ✕</button>
+    </div>
+  </div>
+</section>
+
+<!-- Notificación flotante -->
+<div class="message-toast" id="messageToast" onclick="switchTab('dm');hideMessageToast()">
+  <div class="toast-avatar"></div>
+  <div><strong>PoloGram · Buzón abierto</strong><span>Los mensajes directos tienen respuesta automática. ¡Entra si quieres reclamar!</span></div>
+</div>
+
+<!-- Modal de historias y publicaciones -->
+<div class="modal-backdrop" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="story-progress hidden" id="storyProgress"></div>
+    <div class="modal-hero" id="modalHero">
+      <button type="button" class="story-nav-btn hidden" id="storyPrev" onclick="navStory(-1)" aria-label="Historia anterior">‹</button>
+      <button type="button" class="story-nav-btn hidden" id="storyNext" onclick="navStory(1)" aria-label="Siguiente historia">›</button>
+    </div>
+    <div class="modal-body">
+      <h3 id="modalTitle" style="margin:0 0 6px;color:var(--gold);"></h3>
+      <p id="modalText" style="margin:0;color:var(--muted);line-height:1.5;"></p>
+      <div class="modal-actions">
+        <div class="modal-actions-left">
+          <button type="button" id="likeBtn" onclick="toggleLike()">🤍 Me gusta (<span id="likeNum">0</span>)</button>
+          <button type="button" id="saveBtn" onclick="toggleSave()">🔖 Guardar</button>
+        </div>
+        <button type="button" onclick="closeModal()">Cerrar</button>
+      </div>
+      <div class="comments" id="modalComments"></div>
+      <form class="comment-form hidden" id="commentForm" onsubmit="addComment(event)">
+        <input id="commentInput" placeholder="Agrega un comentario..." autocomplete="off">
+        <button type="submit" class="primary">Publicar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+const stories = [
+  {emoji:'💚', image:'https://imgix.theurbanlist.com/content/article/EnchantedChristmas_santagrinch_FB_graph.jpg?auto=compress&fit=crop&h=630&w=1200', label:'Selfie 💚', text:'Y fuiste tú mi baile inolvidable 💚🎅', musicTitle:'BAILE INoLVIDABLE · Bad Bunny', musicUrl:'https://open.spotify.com/embed/track/2lTm559tuIvatlT1u0JYG2?utm_source=generator&theme=0'},
+  {emoji:'📸', image:'https://static.wixstatic.com/media/a085cf_b000841e98444839a0712e30f2880500~mv2.jpeg/v1/fill/w_646%2Ch_604%2Cal_c%2Cq_85%2Cenc_auto/a085cf_b000841e98444839a0712e30f2880500~mv2.jpeg', label:'Paparazzi 📸', text:'Los duendes dijeron “una foto más” y me agarraron posando en plena fiesta. ¡No suban todas! 😂', musicTitle:'Noche de fiesta · Mix urbano', musicUrl:'https://open.spotify.com/embed/playlist/1XAQo729wtvEy1MxwJ2VCD?theme=0'},
+  {emoji:'🏖️', image:'https://i.fbcd.co/products/resized/resized-750-500/c-1000-designbundle-santa-claus-sits-in-a-bathing-suit-on-a-sun-lounger-ne04-18-08-0bccb9e9e0f222d7f99beefb07785738832db7b0343799ca011d3a8fa3520f33.jpg', label:'Playa', text:'Día libre: arena blanca, mar turquesa y cero listas de regalos.', musicTitle:'Calma · Pedro Capó & Farruko', musicUrl:'https://open.spotify.com/embed/track/5PZUVFjHA95CZFbP78EJj8?utm_source=generator&theme=0'},
+  {emoji:'🏊', image:'https://cache.marriott.com/content/dam/marriott-renditions/SATJW/satjw-holidays-7693-hor-clsc.jpg?downsize=876px%3A%2A&interpolation=progressive-bilinear&output-quality=70', label:'Alberca', text:'Tarde de alberca y descanso. Hoy no se trabaja.', musicTitle:'Reguetón de verano · Mix playero', musicUrl:'https://open.spotify.com/embed/playlist/2J7zdNc3PUStH79Ky6tdfr?theme=0'},
+  {emoji:'🛥️', image:'https://renteto.com/static/frontend/images/articles/big/novyj-god-na-yahte.jpg', label:'Yate', text:'Hoy el capitán soy yo. Paseo por el mar sin prisa.', musicTitle:'Verano y buena vibra · Mix', musicUrl:'https://open.spotify.com/embed/playlist/6fe34hyUGc7lCBl7SH5WSL?theme=0'},
+  {emoji:'🪩', image:'https://lumenor.ai/cdn-cgi/imagedelivery/F5KOmplEz0rStV2qDKhYag/cf49d2ac-5b76-4a0d-58ee-31847b35ee00/source', label:'Antro', text:'Esta noche Santa cambia el trineo por la pista de baile.', musicTitle:'Fiesta latina · Mix urbano', musicUrl:'https://open.spotify.com/embed/playlist/1XAQo729wtvEy1MxwJ2VCD?theme=0'},
+  {emoji:'🎉', image:'https://images.unsplash.com/photo-1794208138476-0bd154d012ab?auto=format&fit=crop&fm=jpg&q=85&w=900', label:'Fiesta', text:'Noche libre: música, baile y cero listas de regalos.', musicTitle:'Tití Me Preguntó y más · Mix de fiesta', musicUrl:'https://open.spotify.com/embed/playlist/5l2CeSZrqaVRKRQtMdheep'},
+  {emoji:'🌊', image:'https://cdn.boats.net/media/winter-boating-advantages.jpg', label:'Aventura', text:'Un paseo por el agua para despejar la mente.', musicTitle:'Reguetón de playa · Mix', musicUrl:'https://open.spotify.com/embed/playlist/2J7zdNc3PUStH79Ky6tdfr?theme=0'}
+];
+
+const posts = [
+  {emoji:'🏖️', image:'https://i.fbcd.co/products/resized/resized-750-500/c-1000-designbundle-santa-claus-sits-in-a-bathing-suit-on-a-sun-lounger-ne04-18-08-0bccb9e9e0f222d7f99beefb07785738832db7b0343799ca011d3a8fa3520f33.jpg', tag:'Playa', title:'Por fin: modo playa activado', musicTitle:'Calma · Pedro Capó & Farruko', musicUrl:'https://open.spotify.com/embed/track/5PZUVFjHA95CZFbP78EJj8?utm_source=generator&theme=0', text:'Después de una Nochebuena intensa, me merecía unos días de sol. No acepto pedidos, solo recomendaciones de lugares para conocer.', likes:128400, comments:['<strong>@mama.noel:</strong> Te dije que usaras bloqueador solar.','<strong>@rudolph.ok:</strong> Guárdame un camastro.']},
+  {emoji:'🎉', image:'https://images.unsplash.com/photo-1794208138476-0bd154d012ab?auto=format&fit=crop&fm=jpg&q=85&w=900', tag:'Fiesta', title:'Anoche se bailó hasta tarde', musicTitle:'Mix de fiesta latina', musicUrl:'https://open.spotify.com/embed/playlist/1XAQo729wtvEy1MxwJ2VCD?theme=0', text:'Hoy me levanté tarde. La música estaba demasiado buena como para irse temprano.', likes:97300, comments:['<strong>@duende_lucho:</strong> ¿Eso cuenta como descanso laboral?','<strong>@mama.noel:</strong> No regreses tan tarde.']},
+  {emoji:'🏊', image:'https://cache.marriott.com/content/dam/marriott-renditions/SATJW/satjw-holidays-7693-hor-clsc.jpg?downsize=876px%3A%2A&interpolation=progressive-bilinear&output-quality=70', tag:'Alberca', title:'Un día entero en la alberca', musicTitle:'Mix playero · Reguetón de verano', musicUrl:'https://open.spotify.com/embed/playlist/2J7zdNc3PUStH79Ky6tdfr?theme=0', text:'Nuevo plan oficial: flotar, tomar el sol y olvidarme del reloj.', likes:156200, comments:['<strong>@cometa.veloz:</strong> Eso sí es vida.','<strong>@rudolph.ok:</strong> ¿Hay lugar para nueve renos?']},
+  {emoji:'🪩', image:'https://lumenor.ai/cdn-cgi/imagedelivery/F5KOmplEz0rStV2qDKhYag/cf49d2ac-5b76-4a0d-58ee-31847b35ee00/source', tag:'Fiesta', title:'Santa se adueñó de la pista', musicTitle:'Tití Me Preguntó y más · Mix de fiesta', musicUrl:'https://open.spotify.com/embed/playlist/5l2CeSZrqaVRKRQtMdheep', text:'Una noche sin renos, sin trineo y con música hasta tarde.', likes:84200, comments:['<strong>@duende_jefe:</strong> Guárdame un lugar.','<strong>@mama.noel:</strong> JAJA, disfruta.']},
+  {emoji:'🛥️', image:'https://renteto.com/static/frontend/images/articles/big/novyj-god-na-yahte.jpg', tag:'Yate', title:'Capitán por un día', musicTitle:'Verano y buena vibra · Mix', musicUrl:'https://open.spotify.com/embed/playlist/6fe34hyUGc7lCBl7SH5WSL?theme=0', text:'El trineo quedó en el taller. Hoy salimos a navegar por el mar.', likes:110500, comments:['<strong>@hada.del.norte:</strong> Qué envidia.','<strong>@rudolph.ok:</strong> La próxima nos llevas.']},
+  {emoji:'🌊', image:'https://cdn.boats.net/media/winter-boating-advantages.jpg', tag:'Aventura', title:'Día de navegación', text:'A veces hay que apagar el GPS, dejar el traje de trabajo y disfrutar del agua.', likes:76500, comments:['<strong>@mama.noel:</strong> Disfruta, te lo ganaste.'], musicTitle:'Reguetón de playa · Mix', musicUrl:'https://open.spotify.com/embed/playlist/2J7zdNc3PUStH79Ky6tdfr?theme=0'},
+  {emoji:'📸', image:'https://static.wixstatic.com/media/a085cf_b000841e98444839a0712e30f2880500~mv2.jpeg/v1/fill/w_646%2Ch_604%2Cal_c%2Cq_85%2Cenc_auto/a085cf_b000841e98444839a0712e30f2880500~mv2.jpeg', tag:'Paparazzi 📸', title:'Los duendes me tomaron la foto', text:'Yo estaba platicando en la fiesta y los duendes paparazzi hicieron de las suyas. ¡La foto quedó buenísima! 😂', likes:128700, comments:['<strong>@duende_lucho:</strong> ¡La tomamos en el momento exacto!','<strong>@mama.noel:</strong> Después hablamos, Nicolás.'], musicTitle:'Fiesta latina · Mix urbano', musicUrl:'https://open.spotify.com/embed/playlist/1XAQo729wtvEy1MxwJ2VCD?theme=0'}
+];
+
+const reels = [
+  {emoji:'💃', image:'https://media0.giphy.com/media/v1.Y2lkPTc5MGI3NjExajk4OTQwMGI1N3VlbnM1YXZ4YzhlOHEzM3BldWJwdzZjbG01Nzg4YSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/l2JhGa1nx4ir3zj20/giphy.gif', tag:'▶ Reel', title:'Santa se adueñó de la pista', text:'Cuando estás de vacaciones y suena tu canción.', likes:42300, comments:['<strong>@rodolfo_ok:</strong> ¡Sacando los pasos prohibidos!'], musicTitle:'Mix de fiesta latina', musicUrl:'https://open.spotify.com/embed/playlist/1XAQo729wtvEy1MxwJ2VCD?theme=0'},
+  {emoji:'🏄', image:'https://media1.tenor.com/m/Py2IMbJPEyIAAAAd/christmas-vacation-santa-claus.gif', tag:'▶ Reel', title:'Surf navideño', text:'La ola no estaba preparada para este nivel de estilo.', likes:38900, comments:['<strong>@duende_lucho:</strong> ¡Qué equilibrio!'], musicTitle:'Calma · Pedro Capó & Farruko', musicUrl:'https://open.spotify.com/embed/track/5PZUVFjHA95CZFbP78EJj8?utm_source=generator&theme=0'},
+  {emoji:'🤿', image:'https://media1.tenor.com/m/0VZAaqMiFucAAAAd/dive-fabiobene.gif', tag:'▶ Reel', title:'Probando el agua', text:'Entrada al agua con estilo. La salida la vemos después.', likes:29400, comments:['<strong>@el_grinch:</strong> Le doy un 7/10.'], musicTitle:'Reguetón de verano · Mix playero', musicUrl:'https://open.spotify.com/embed/playlist/2J7zdNc3PUStH79Ky6tdfr?theme=0'},
+  {emoji:'💚', image:'https://media.giphy.com/media/GepjBlRKsD1uM/giphy.gif', tag:'▶ Reel', title:'El Grinch cuando lo invitan', text:'Dijo que no quería salir… cinco minutos después ya estaba bailando en la pista.', likes:67400, comments:['<strong>@el_grinch:</strong> Ese video es falso. Borren esto.','<strong>@duende_lucho:</strong> ¡Quedaste en evidencia! 😂'], musicTitle:'BAILE INoLVIDABLE · Bad Bunny', musicUrl:'https://open.spotify.com/embed/track/2lTm559tuIvatlT1u0JYG2?utm_source=generator&theme=0'},
+  {emoji:'🕶️', image:'https://media.giphy.com/media/3oz8xIsloV7zOmt81G/giphy.gif', tag:'▶ Reel', title:'Modo vacaciones activado', text:'Cuando preguntan quién va a revisar la lista de regalos en enero.', likes:51800, comments:['<strong>@mama.noel:</strong> Nicolás, no seas flojo.','<strong>@rudolph.ok:</strong> ¡Ese es mi jefe!'], musicTitle:'Verano y buena vibra · Mix', musicUrl:'https://open.spotify.com/embed/playlist/6fe34hyUGc7lCBl7SH5WSL?theme=0'},
+  {emoji:'🦌', image:'https://media.giphy.com/media/1d7F9xyq6j7C1ojbC5/giphy.gif', tag:'▶ Reel', title:'Los renos sin jefe', text:'Dejé a los renos a cargo por dos horas y así me encontré el taller.', likes:48200, comments:['<strong>@cometa.veloz:</strong> No es lo que parece…','<strong>@duende_jefe:</strong> Yo no fui.'], musicTitle:'Tití Me Preguntó y más · Mix de fiesta', musicUrl:'https://open.spotify.com/embed/playlist/5l2CeSZrqaVRKRQtMdheep'}
+];
+
+// Estado persistente con localStorage
+const storeKey = 'pologram_state_v6';
+let state = { following: false, liked: [], saved: [], seenStories: [], userComments: {} };
+try {
+  const raw = JSON.parse(localStorage.getItem(storeKey));
+  if (raw) state = { ...state, ...raw };
+} catch (_) {}
+function saveState() {
+  try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (_) {}
+}
+
+let followers = 9400000 + (state.following ? 1 : 0);
+let currentPost = null;
+let currentStoryIdx = 0;
+
+function syncFollowUI() {
+  const btn = document.getElementById('followBtn');
+  btn.textContent = state.following ? 'Siguiendo ✓' : 'Seguir';
+  btn.classList.toggle('following', state.following);
+  btn.classList.toggle('primary', !state.following);
+  document.getElementById('followerCount').textContent = state.following ? (followers / 1e6).toFixed(2) + 'M' : '9.4M';
+}
+function toggleFollow() {
+  state.following = !state.following;
+  followers += state.following ? 1 : -1;
+  syncFollowUI();
+  saveState();
+}
+
+function toggleNotifications() {
+  document.getElementById('noticePanel').classList.toggle('open');
+  document.getElementById('notifDot').style.display = 'none';
+}
+
+function renderStories() {
+  document.getElementById('stories').innerHTML = stories.map((s, i) => `
+    <div class="story" onclick="openStory(${i})">
+      <div class="story-ring ${state.seenStories.includes(i) ? 'seen' : ''}">
+        <div style="background-image:url('${s.image}')"></div>
+      </div>
+      <span>${s.label}</span>
+    </div>`).join('');
+}
+
+function renderGrid(id, items, isReel) {
+  const prefix = isReel ? 'r' : 'p';
+  document.getElementById(id).innerHTML = items.map((p, i) => {
+    const key = prefix + i;
+    const isLiked = state.liked.includes(key);
+    const isSaved = state.saved.includes(key);
+    const likeTotal = ((p.likes || 12000) + (isLiked ? 1 : 0)).toLocaleString('es-419');
+    const commTotal = (p.comments?.length || 0) + (state.userComments[key]?.length || 0);
+    return `
+      <div class="tile" onclick="openModal(${i}, ${isReel})">
+        <div class="fallback-bg">${p.emoji || '🎄'}</div>
+        <img class="tile-img" src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.style.display='none'">
+        ${isSaved ? '<span class="saved-badge" title="Guardado">🔖</span>' : ''}
+        <span class="tag">${p.tag}</span>
+        <div class="hover-stats">
+          <span>❤️ ${likeTotal}</span>
+          <span>💬 ${commTotal}</span>
+        </div>
+        <div class="cap">${p.title}</div>
+      </div>`;
+  }).join('');
+}
+
+function switchTab(tab) {
+  ['posts', 'reels', 'dm'].forEach(t => {
+    document.getElementById('tab-' + t).classList.toggle('active', t === tab);
+    document.getElementById('grid-' + t).classList.toggle('hidden', t !== tab);
+  });
+  if (tab === 'dm') document.getElementById('tab-dm').classList.remove('dm-unread');
+}
+
+function musicPlayer(title, url) {
+  if (!url) return '';
+  return `<div class="music-player"><div class="music-caption">♫ ${title || 'Música para esta foto'} · Spotify</div><iframe title="${title || 'Música'} en Spotify" src="${url}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe></div>`;
+}
+
+function openStory(i) {
+  currentStoryIdx = (i + stories.length) % stories.length;
+  currentPost = null;
+  if (!state.seenStories.includes(currentStoryIdx)) {
+    state.seenStories.push(currentStoryIdx);
+    saveState();
+    renderStories();
+  }
+  const s = stories[currentStoryIdx];
+  document.getElementById('storyProgress').classList.remove('hidden');
+  document.getElementById('storyProgress').innerHTML = stories.map((_, idx) => `<div class="bar ${idx <= currentStoryIdx ? 'done' : ''}"></div>`).join('');
+  document.getElementById('storyPrev').classList.remove('hidden');
+  document.getElementById('storyNext').classList.remove('hidden');
+  document.getElementById('likeBtn').classList.add('hidden');
+  document.getElementById('saveBtn').classList.add('hidden');
+  document.getElementById('commentForm').classList.add('hidden');
+
+  document.getElementById('modalHero').style.backgroundImage = `linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.28)), url('${s.image}')`;
+  document.getElementById('modalTitle').textContent = 'Historia · ' + s.label;
+  document.getElementById('modalText').textContent = s.text;
+  document.getElementById('modalComments').innerHTML = `${musicPlayer(s.musicTitle, s.musicUrl)}<span>${s.label === 'Selfie 💚' ? 'Selfie con el Grinch. Una amistad que nadie vio venir. 💚' : 'Las historias del Polo Norte desaparecen en 24h.'}</span>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function navStory(delta) {
+  openStory(currentStoryIdx + delta);
+}
+
+function openModal(i, isReel) {
+  const item = isReel ? reels[i] : posts[i];
+  const key = (isReel ? 'r' : 'p') + i;
+  currentPost = { item, key, isReel };
+
+  document.getElementById('storyProgress').classList.add('hidden');
+  document.getElementById('storyPrev').classList.add('hidden');
+  document.getElementById('storyNext').classList.add('hidden');
+  document.getElementById('likeBtn').classList.remove('hidden');
+  document.getElementById('saveBtn').classList.remove('hidden');
+  document.getElementById('commentForm').classList.remove('hidden');
+
+  document.getElementById('modalHero').style.backgroundImage = `linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.38)), url('${item.image}')`;
+  document.getElementById('modalTitle').textContent = item.title;
+  document.getElementById('modalText').textContent = item.text;
+
+  updateModalButtons();
+  renderModalComments();
+  document.getElementById('modal').classList.add('open');
+}
+
+function updateModalButtons() {
+  if (!currentPost) return;
+  const { item, key } = currentPost;
+  const isLiked = state.liked.includes(key);
+  const isSaved = state.saved.includes(key);
+  const baseLikes = item.likes || 12000;
+  document.getElementById('likeBtn').innerHTML = `${isLiked ? '❤️' : '🤍'} Me gusta (<span id="likeNum">${(baseLikes + (isLiked ? 1 : 0)).toLocaleString('es-419')}</span>)`;
+  document.getElementById('saveBtn').innerHTML = isSaved ? '🔖 Guardado' : '🔖 Guardar';
+  document.getElementById('saveBtn').classList.toggle('following', isSaved);
+}
+
+function renderModalComments() {
+  if (!currentPost) return;
+  const { item, key } = currentPost;
+  const userList = (state.userComments[key] || []).map(c => `<div><strong>@tú:</strong> ${c}</div>`).join('');
+  document.getElementById('modalComments').innerHTML = `
+    ${musicPlayer(item.musicTitle, item.musicUrl)}
+    ${(item.comments || []).map(c => `<div>${c}</div>`).join('')}
+    ${userList}`;
+}
+
+function toggleLike() {
+  if (!currentPost) return;
+  const idx = state.liked.indexOf(currentPost.key);
+  if (idx >= 0) state.liked.splice(idx, 1); else state.liked.push(currentPost.key);
+  saveState();
+  updateModalButtons();
+  renderGrid('grid-posts', posts, false);
+  renderGrid('grid-reels', reels, true);
+}
+
+function toggleSave() {
+  if (!currentPost) return;
+  const idx = state.saved.indexOf(currentPost.key);
+  if (idx >= 0) state.saved.splice(idx, 1); else state.saved.push(currentPost.key);
+  saveState();
+  updateModalButtons();
+  renderGrid('grid-posts', posts, false);
+  renderGrid('grid-reels', reels, true);
+}
+
+function addComment(e) {
+  e.preventDefault();
+  if (!currentPost) return;
+  const input = document.getElementById('commentInput');
+  const txt = input.value.trim();
+  if (!txt) return;
+  const safeTxt = txt.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  if (!state.userComments[currentPost.key]) state.userComments[currentPost.key] = [];
+  state.userComments[currentPost.key].push(safeTxt);
+  input.value = '';
+  saveState();
+  renderModalComments();
+  renderGrid('grid-posts', posts, false);
+  renderGrid('grid-reels', reels, true);
+}
+
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.querySelectorAll('.music-player iframe').forEach(frame => frame.src = 'about:blank');
+}
+
+// Sala EN VIVO (siempre en pausa)
+let liveCommentTimer = null, liveViewerTimer = null;
+function openLive() {
+  const room = document.getElementById('liveRoom');
+  const box = document.getElementById('liveComments');
+  room.classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  const comments = [
+    '<b>@duende_lucho:</b> ¡SANTA, BAILA CON TODOS, NO MIRES EL CELULAR! 😂',
+    '<b>@mama_noel:</b> ¿ESA ES LA FIESTA DEL CONGRESO DE RENOS? 👀',
+    '<b>@el_grinch:</b> El duende está grabando en vertical, qué vergüenza.',
+    '<b>@rodolfo_ok:</b> CONFIRMEN SI EL TRINEO SIGUE AFUERA 🚨',
+    '<b>@duende_camara:</b> Uy, uy… creo que Santa me vio.',
+    '<b>@papa.noel.oficial:</b> ¡DUENDE, DETÉN ESO AHORA!'
+  ];
+  let i = 0;
+  box.innerHTML = '<div class="live-comment"><b>@duende_camara:</b> Estoy grabando pruebas para el grupo de los duendes 🤳</div>';
+
+  clearInterval(liveCommentTimer); clearInterval(liveViewerTimer);
+  liveCommentTimer = setInterval(() => {
+    if (!room.classList.contains('open')) return;
+    const c = document.createElement('div');
+    c.className = 'live-comment';
+    c.innerHTML = comments[i++ % comments.length];
+    box.appendChild(c);
+    box.scrollTop = box.scrollHeight;
+  }, 2300);
+  liveViewerTimer = setInterval(() => {
+    document.getElementById('liveViewers').textContent = (2400 + Math.floor(Math.random() * 450)).toLocaleString('es-419');
+  }, 1900);
+}
+function sendLiveHeart() {
+  const stage = document.getElementById('liveStage');
+  const h = document.createElement('div');
+  h.className = 'float-heart';
+  h.textContent = ['❤️', '🎅', '🔥', '🎄', '✨'][Math.floor(Math.random() * 5)];
+  h.style.right = (16 + Math.floor(Math.random() * 50)) + 'px';
+  stage.appendChild(h);
+  setTimeout(() => h.remove(), 1450);
+}
+function sendLiveComment() {
+  const box = document.getElementById('liveComments');
+  const c = document.createElement('div');
+  c.className = 'live-comment';
+  c.innerHTML = '<b>@tú:</b> ¡Grande Santa! 🎅🔥';
+  box.appendChild(c);
+  box.scrollTop = box.scrollHeight;
+}
+function closeLive() {
+  document.getElementById('liveRoom').classList.remove('open');
+  document.body.style.overflow = '';
+  clearInterval(liveCommentTimer); clearInterval(liveViewerTimer);
+}
+
+// Notificaciones flotantes y secretos
+function showToast(title, text) {
+  const t = document.getElementById('messageToast');
+  t.querySelector('strong').textContent = title;
+  t.querySelector('span').textContent = text;
+  t.classList.add('show');
+  setTimeout(hideMessageToast, 6500);
+}
+function hideMessageToast() { document.getElementById('messageToast').classList.remove('show'); }
+function revealSecret() {
+  const secrets = [
+    'El Grinch se comió las galletas de emergencia y culpó a Rodolfo. 🤫',
+    'La señora Claus tiene el control remoto de la música y Santa le tiene miedo. 😂',
+    'Hay un reno que aprendió a abrir el frigobar del yate. 🦌'
+  ];
+  showToast('🔒 Secreto del Polo Norte', secrets[Math.floor(Math.random() * secrets.length)]);
+}
+// Chat y juegos
+const santaRandomMessages = [
+  '¡Hola! 🎅 ¿Cómo te portaste este año?',
+  'Estoy intentando enseñarles a los renos a bailar reguetón 😂',
+  'El Grinch dice que no le gusta la Navidad… pero se llevó mi gorro.',
+  'Los duendes me tomaron otra foto sin avisar. ¡Son paparazzi! 📸',
+  'Hoy desayuné hot cakes en la terraza. Vida de vacaciones 😎',
+  'Rodolfo pidió vacaciones también. Dice que está agotado 🦌'
+];
+const santaRandomReplies = [
+  '¡JAJAJA, me hiciste el día! 😂',
+  'Eso mismo dijo el Grinch, pero después se puso a bailar.',
+  '¡Trato hecho! Lo anoto en mi agenda del Polo Norte 🎅',
+  'Voy a consultarlo con los duendes y te cuento 😉',
+  'Rodolfo está de acuerdo. Y él casi siempre tiene razón 🦌',
+  'Prometo no contárselo al Grinch… por ahora 🤐',
+  '¡Un abrazo enorme desde mis vacaciones! ❤️'
+];
+function loadRandomSantaMessages() {
+  const host = document.getElementById('randomSantaMessages');
+  const shuffled = [...santaRandomMessages].sort(() => Math.random() - 0.5);
+  host.innerHTML = shuffled.slice(0, 3).map(m => `<div class="msg santa">${m}</div>`).join('');
+}
+function chooseBehavior(kind) {
+  document.getElementById('behaviorCheck').style.display = 'none';
+  const invite = document.getElementById('gameInvite');
+  const answers = {
+    angel: '¡Órale! 😇 Así me gusta. Igual vamos a comprobarlo… ¡los duendes prepararon unas pruebas!',
+    medio: 'Mmm… ese “más o menos” suena sospechoso 😂. No te preocupes, todavía puedes redimirte con mis pruebas.',
+    diablito: '¡JAJAJA, por fin alguien sincero! 😈 Voy a necesitar pruebas antes de decidir tu regalo.'
+  };
+  const log = document.getElementById('chatLog');
+  const reply = document.createElement('div');
+  reply.className = 'msg santa';
+  reply.textContent = answers[kind];
+  log.insertBefore(reply, invite);
+  invite.style.display = 'block';
+  log.scrollTop = log.scrollHeight;
+}
+function resetGames() {
+  clearInterval(missionTimer);
+  quizStep = 0; quizScore = 0; openedBoxes.clear(); riddleIdx = 0;
+  document.getElementById('behaviorCheck').style.display = 'block';
+  document.getElementById('gameInvite').style.display = 'none';
+  document.getElementById('gameStage').style.display = 'none';
+  document.getElementById('gameStage').innerHTML = '';
+  showToast('↻ Juegos reiniciados', 'Ya puedes volver a jugar desde el confesionario.');
+}
+function launchChatGame(mode) {
+  const stage = document.getElementById('gameStage');
+  stage.style.display = 'block';
+  renderGame(mode);
+  stage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+function quickDM(txt) {
+  document.getElementById('dmInput').value = txt;
+  sendDM(new Event('submit'));
+}
+function sendDM(e) {
+  e.preventDefault();
+  const input = document.getElementById('dmInput');
+  const message = input.value.trim();
+  if (!message) return;
+  const log = document.getElementById('chatLog');
+  const mine = document.createElement('div');
+  mine.className = 'msg me';
+  mine.textContent = message;
+  log.insertBefore(mine, document.getElementById('gameStage'));
+  input.value = '';
+
+  const typing = document.createElement('div');
+  typing.className = 'msg santa';
+  typing.innerHTML = 'Papá Noel está escribiendo <span class="typing-dots">•••</span>';
+  typing.style.opacity = '0.72';
+  log.insertBefore(typing, document.getElementById('gameStage'));
+  log.scrollTop = log.scrollHeight;
+
+  setTimeout(() => {
+    typing.remove();
+    const reply = document.createElement('div');
+    reply.className = 'msg santa';
+    const norm = message.toLocaleLowerCase('es').normalize('NFD').replace(/[̀-ͯ]/g, '');
+    if (/^hola/.test(norm)) {
+      reply.textContent = ['¡Holaaa! 🎅 ¿Cómo estás?', '¡Hola, hola! Qué alegría leerte 😄'][Math.floor(Math.random() * 2)];
+    } else if (norm.includes('grinch')) {
+      reply.textContent = 'El Grinch dice que odia la Navidad, pero ayer lo vi bailando cumbia en el yate 😂💚';
+    } else if (norm.includes('duende') || norm.includes('elfo') || norm.includes('chisme')) {
+      reply.textContent = 'Shhh… los duendes armaron un grupo de WhatsApp donde suben mis peores fotos de vacaciones 🤫📸';
+    } else {
+      reply.textContent = santaRandomReplies[Math.floor(Math.random() * santaRandomReplies.length)];
+    }
+    log.insertBefore(reply, document.getElementById('gameStage'));
+    log.scrollTop = log.scrollHeight;
+  }, 650 + Math.floor(Math.random() * 900));
+}
+
+// Juegos del chat
+let quizStep = 0, quizScore = 0, openedBoxes = new Set(), riddleIdx = 0, missionTimer = null;
+const quizData = [
+  {q:'¿Plan ideal de Nochebuena?', opts:['Luces y chocolate caliente','Fiesta con todos','Paseo bajo la nieve']},
+  {q:'¿Qué dejas en la mesa?', opts:['Galletas tibias','Zanahorias para los renos','Una carta con cariño']},
+  {q:'En el taller serías…', opts:['Jefe de moños','DJ de villancicos','Catador de chocolate']}
+];
+const giftBoxItems = ['🍫 Chocolate cero calorías','👑 VIP del Polo Norte','💌 Abrazo garantizado','🏝️ Siesta tropical','✨ Racha de buena suerte','🦌 Pase de trineo'];
+const riddlesData = [
+  {q:'Tengo agujas pero no coso. ¿Qué soy?', ans:'reloj', hint:'Está en la pared o en la muñeca.'},
+  {q:'Cuanto más le quitas, más grande es. ¿Qué es?', ans:'agujero', hint:'En la tierra o en el bolsillo.'}
+];
+function renderGame(mode) {
+  const stage = document.getElementById('gameStage');
+  clearInterval(missionTimer);
+  if (mode === 'quiz') {
+    if (quizStep >= quizData.length) {
+      const roles = ['Guardián del Cacao', 'Alma de la Fiesta', 'Duende Legendario'];
+      stage.innerHTML = `<h3 style="color:var(--gold);margin:0 0 8px;">Resultado: ${roles[quizScore % roles.length]} 🎄</h3><p style="color:var(--muted);">¡Ya puedes presumirlo en el chat con Papá Noel!</p><button type="button" class="primary" onclick="quizStep=0;quizScore=0;renderGame('quiz')">Jugar de nuevo</button>`;
+      return;
+    }
+    const cur = quizData[quizStep];
+    stage.innerHTML = `<div style="color:var(--muted);font-size:.8rem;">Pregunta ${quizStep + 1}/3</div><h3 style="margin:6px 0 12px;">${cur.q}</h3><div style="display:grid;gap:8px;">${cur.opts.map((o, i) => `<button type="button" onclick="quizScore+=${i + 1};quizStep++;renderGame('quiz')">${o}</button>`).join('')}</div>`;
+  } else if (mode === 'gifts') {
+    stage.innerHTML = `<h3 style="color:var(--gold);margin:0 0 10px;">Abre las cajas del trineo (${openedBoxes.size}/6)</h3><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">${giftBoxItems.map((txt, i) => `<button type="button" class="${openedBoxes.has(i) ? 'following' : ''}" onclick="openedBoxes.add(${i});renderGame('gifts')">${openedBoxes.has(i) ? txt : '🎁 Caja ' + (i + 1)}</button>`).join('')}</div>`;
+  } else if (mode === 'riddle') {
+    const r = riddlesData[riddleIdx % riddlesData.length];
+    stage.innerHTML = `<h3 style="color:var(--gold);margin:0 0 8px;">Acertijo del taller</h3><p style="font-size:1.05rem;">${r.q}</p><p style="color:var(--muted);font-size:.82rem;">Pista: ${r.hint}</p><div style="display:flex;gap:8px;margin-top:10px;"><input id="riddleAns" placeholder="Tu respuesta..."><button type="button" class="primary" onclick="checkRiddleGame()">Comprobar</button></div><p id="riddleMsg" style="color:var(--gold);margin-top:8px;"></p>`;
+  } else if (mode === 'mission') {
+    let sec = 30;
+    stage.innerHTML = `<h3 style="color:var(--gold);margin:0 0 8px;">Misión exprés de duende</h3><p>Di en voz alta «¡Feliz Navidad!» y toca cumplido antes de que termine el reloj.</p><div id="mClock" style="font-size:1.8rem;font-weight:700;color:var(--gold);margin:10px 0;">00:30</div><button type="button" class="primary" onclick="clearInterval(missionTimer);document.getElementById('mClock').textContent='¡Misión cumplida! 🏆'">¡Cumplida!</button>`;
+    missionTimer = setInterval(() => {
+      sec--;
+      const el = document.getElementById('mClock');
+      if (!el) { clearInterval(missionTimer); return; }
+      el.textContent = '00:' + String(Math.max(0, sec)).padStart(2, '0');
+      if (sec <= 0) { clearInterval(missionTimer); el.textContent = '¡Tiempo!'; }
+    }, 1000);
+  }
+}
+function checkRiddleGame() {
+  const r = riddlesData[riddleIdx % riddlesData.length];
+  const val = (document.getElementById('riddleAns').value || '').toLowerCase().trim();
+  const msg = document.getElementById('riddleMsg');
+  if (val.includes(r.ans)) {
+    riddleIdx++;
+    msg.textContent = '¡Correcto! Cargando el siguiente acertijo...';
+    setTimeout(() => renderGame('riddle'), 650);
+  } else {
+    msg.textContent = 'Casi, intenta de nuevo.';
+  }
+}
+
+// Atajos de teclado
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeLive(); }
+  if (document.getElementById('modal').classList.contains('open') && currentPost === null) {
+    if (e.key === 'ArrowRight') navStory(1);
+    if (e.key === 'ArrowLeft') navStory(-1);
+  }
+});
+
+// Inicialización
+syncFollowUI();
+renderStories();
+renderGrid('grid-posts', posts, false);
+renderGrid('grid-reels', reels, true);
+setTimeout(() => showToast('PoloGram · Buzón abierto', 'Los mensajes directos tienen respuesta automática. ¡Entra si quieres reclamar!'), 1400);
+
+for (let i = 0; i < 16; i++) {
+  const s = document.createElement('div');
+  s.className = 'snow';
+  s.textContent = '❄';
+  s.style.left = Math.random() * 100 + 'vw';
+  s.style.animationDuration = (9 + Math.random() * 11) + 's';
+  s.style.animationDelay = (-Math.random() * 14) + 's';
+  s.style.fontSize = (10 + Math.random() * 9) + 'px';
+  document.body.appendChild(s);
+}
+</script>
+</body>
+</html>
